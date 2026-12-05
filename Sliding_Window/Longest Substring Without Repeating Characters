@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int n = s.size();
+        unordered_map<char,int> mp;
+        int l = 0;
+        int r = 0;
+        int maxlength =0 ;
+
+        while(r<n){
+            //shrink the window 
+            if(r>0 && mp.find(s[r]) != mp.end()){
+                int index = mp[s[r]];
+                l = max(index+1,l);
+                
+            }
+            
+             // update everytime hume phirse a milrga aur keh  sakte hai phirse repeating charcater milega 
+                mp[s[r]] = r;   
+                maxlength = max(maxlength, r-l+1);
+                r++;
+                
+        }
+        return maxlength;
+    }
+};
