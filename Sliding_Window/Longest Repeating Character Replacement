@@ -1,0 +1,36 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int n = s.size();
+        int maxlength =0;
+        int r = 0;
+        int l = 0;
+     
+        unordered_map<char,int> hashmap;
+        
+
+        while(r<n){
+            hashmap[s[r]]++;
+
+            int maxfreq = 0;;
+            int sum = 0;
+            for(auto it = hashmap.begin(); it!=hashmap.end(); it++){
+                int key = it->second;
+                sum += key;
+                maxfreq = max(maxfreq, key);
+            }
+             int diffel = sum-maxfreq;
+
+            if(diffel <= k){
+                maxlength = max(maxlength, r-l+1);
+            }
+            else{
+                hashmap[s[l]]--;
+                l++;
+            }
+            r++;
+        }
+    
+        return maxlength;
+    }
+};
