@@ -1,0 +1,29 @@
+// ek to hai ki hum har ek word ko sort kar le and then result mil jayega par sorting nlogn and then no of element m 
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        unordered_map<string,vector<string>> anagrams;
+        //ab hum frequency string banaenge har string ki ok jisko hum string which is key hum store karenge 
+        
+        for(int i =0; i<strs.size(); i++){
+            string s = strs[i];      // bahar bhi s bana sakte hai par hume iss loop ke bahar zarurat hi nhi hai s ki toh space kyun badana and ek iteration jaise complete hoga yeh s destroy ho jayega then phir naye iteration mai naya s banega 
+
+            // ab hum count mai bharenge 
+            int count[26] = {0};
+            for(int j =0; j<s.size() ; j++){
+                count[s[j] - 'a']++;
+            }
+            
+            string key = "";
+            for(int k=0; k<26; k++){
+               key = key+ "#" + to_string(count[k]);   // # yahah string hai isliye double quote
+            }
+            anagrams[key].push_back(s);
+        }
+        vector<vector<string>> result;
+        for(auto it= anagrams.begin() ; it!=anagrams.end(); it++){
+            result.push_back(it->second);
+        }
+return result;
+    }
+};
