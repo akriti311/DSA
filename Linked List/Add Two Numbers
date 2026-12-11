@@ -1,0 +1,87 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+        
+        vector<int> ans;
+        ListNode* temp1 = l1;
+        ListNode* temp2 = l2;
+
+        int carry = 0;
+
+        // using dummy 
+        ListNode* dummy = new ListNode(0);
+        ListNode* curr = dummy;
+
+        // aange ki sab condition mai same code hai toh jab aesa ho toh try karo unn sab ko ek saath lne ka and here or is really good to use 
+        while(temp1 != NULL || temp2 != NULL || carry != 0){
+            int sum =  carry;      // basically carry sab mai hi afdd akrna padh raha toh yeh common kar lo and ab condition laga lo 
+
+            if(temp1){
+                sum += temp1->val;
+                temp1 = temp1->next;
+            }
+
+            if(temp2){
+                sum += temp2->val;
+                temp2 = temp2->next;
+            }
+
+            int reminder = sum%10;
+
+            ListNode* newnode = new ListNode(reminder);
+            curr->next = newnode;
+            curr = newnode;
+            
+            carry = (sum)/10;
+            
+        }
+
+        // while(temp1){
+        //     int sum = temp1->val + carry;
+        //     int reminder = sum%10;
+        //     carry = (sum )/10;
+        //     ListNode* temp = new ListNode(reminder);
+        //     mover->next = temp;
+        //     mover = temp;
+        //     temp1 = temp1->next;
+        // }
+
+        // while(temp2){
+        //     int sum = temp2->val + carry;
+        //     int reminder = sum%10;
+        //     carry = (sum )/10;
+        //     ListNode* temp = new ListNode(reminder);
+        //     mover->next = temp;
+        //     mover = temp;
+        //     temp2 = temp2->next;
+       // }
+
+        // importamnt maan lo carry bach jaati hai toh usko bhi toh daalna padega na;
+        // if(carry > 0){
+        //     ListNode* temp = new ListNode(carry);
+        //     mover->next = temp;
+        //     mover = temp;
+       // }
+
+        // last step array to linlinklist
+        // ListNode* l3 = new ListNode(ans[0]);
+        // ListNode* mover = l3;
+        // for(int i =1; i<ans.size(); i++){
+        //     ListNode* temp = new ListNode(ans[i]);
+        //     mover->next = temp;
+        //     mover = temp;
+        //}
+         
+return dummy->next;
+    }
+};
