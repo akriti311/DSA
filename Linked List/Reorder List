@@ -1,0 +1,60 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    void reorderList(ListNode* head) {
+        if(head == NULL || head->next == NULL || head->next->next == NULL){
+            return;
+        }
+            
+       
+
+        ListNode* fast = head;
+        ListNode* slow = head;
+       
+       // now fats is moving twice and slow one time toh slow half duistance ho cover karega na fast ki 
+
+       while(fast != NULL && fast->next != NULL){
+        fast = fast->next->next;
+        slow = slow->next;
+       }
+       // now slow is at the middle of the linklist
+       ListNode* prev = slow->next;
+       ListNode* curr = prev->next;
+     
+       while(curr != NULL ){
+        ListNode* nex = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = nex;
+       
+       }
+       slow->next->next = NULL;
+       slow->next = NULL;
+
+       //prev is the head now of new reversed linklist;
+       ListNode* temp = head;
+       ListNode* now = temp;
+       ListNode* now2 = prev;
+
+       while(prev != NULL){
+        now = temp->next;
+        temp->next = prev;
+        temp = now;
+        now2 = prev->next;
+        prev->next = temp;
+        prev = now2;
+       }
+
+
+
+    }
+};
