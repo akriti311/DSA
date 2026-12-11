@@ -1,0 +1,49 @@
+/*
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    Node* next;
+    Node* random;
+    
+    Node(int _val) {
+        val = _val;
+        next = NULL;
+        random = NULL;
+    }
+};
+*/
+
+class Solution {
+public:
+    Node* copyRandomList(Node* head) {
+        Node* dummy = new Node(-1);
+        Node* temp = head;
+        Node* newNode = dummy;
+
+        // in this i am going to store the old address and new address
+        unordered_map<Node*,Node*> mp1;
+        
+        int count =0;
+        while(temp != NULL){
+    
+           newNode->next = new Node(temp->val);
+           newNode = newNode->next;
+
+           mp1[temp] = newNode;
+
+           temp = temp->next;
+           count++;
+        }
+temp = head;
+newNode = dummy->next;
+
+       while(temp != NULL){
+        Node* random_address = temp->random;
+        newNode->random = mp1[random_address];
+        temp = temp->next;
+        newNode = newNode->next;
+       }
+       return dummy->next;
+    }
+};
