@@ -1,0 +1,44 @@
+class Solution {
+    public:
+    int solve(vector<vector<int>>& grid, int r, int c, int n, int m){
+        
+        queue<pair<int,int>> q;
+        q.push({r,c});
+         grid[r][c] = 0;
+        int drow[] = {-1,1,0,0};
+        int dcol[] = {0,0,-1,1};
+        
+        int len =0;
+       
+       while(!q.empty()){
+         int row = q.front().first;
+         int col = q.front().second;
+         q.pop();
+         len++;
+        for(int i =0; i<4; i++){
+            int newr = row+drow[i];
+            int newc = col+dcol[i];
+            if(newr >=0 && newr<n && newc >=0 && newc<m && grid[newr][newc] == 1){
+                q.push({newr,newc});
+                grid[newr][newc] = 0;
+            }
+        }
+       }
+       return len;
+       
+    }
+public:
+    int maxAreaOfIsland(vector<vector<int>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+         int max_len =0;
+        for(int i =0; i<n; i++){
+            for(int j =0; j<m;j++){
+                if(grid[i][j] != 0) {
+                    max_len = max(max_len,solve(grid, i,j, n,m)) ;
+                }
+            }
+        }
+        return  max_len;
+    }
+};
