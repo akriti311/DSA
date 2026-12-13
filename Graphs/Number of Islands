@@ -1,0 +1,49 @@
+class Solution {
+    public:
+    void bfs(vector<vector<char>>& grid,  int i, int j, vector<vector<int>>& db){
+        queue<pair<int,int>> q;
+        int n = grid.size();
+        int m = grid[0].size();
+        db[i][j] = 1;
+        q.push({i,j});
+        while(!q.empty()){
+            int row = q.front().first;
+            int col = q.front().second;
+            q.pop();
+
+            int dr[] = {-1,1,0,0};
+            int dc[] = {0,0,-1,1};
+            for(int k =0; k<4; k++){
+                int newrow = row + dr[k];
+                int newcol = col + dc[k];
+
+                if(newrow>= 0 && newrow<n && newcol >=0 && newcol<m && grid[newrow][newcol] == '1' && db[newrow][newcol] == 0){
+                    {
+                        q.push({newrow, newcol});
+                        db[newrow][newcol] = 1;
+                    }
+                }
+            }
+        }
+        return ;
+    }
+public:
+    int numIslands(vector<vector<char>>& grid) {
+        
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<int>> db(n, vector<int>(m,0));
+        int count = 0;
+        for(int i = 0; i<n; i++){
+            for(int j = 0; j<m; j++){
+                if(grid[i][j] == '1'){
+                    if(db[i][j] == 0){
+                        bfs(grid,  i, j, db);
+                        count ++;
+                    }
+                }
+            }
+        }
+        return count;
+    }
+};
