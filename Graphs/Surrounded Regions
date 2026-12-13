@@ -1,0 +1,60 @@
+class Solution {
+    void bfs(vector<vector<char>>& board,queue<pair<int,int>> &q){
+         int n = board.size();
+        int m = board[0].size();
+
+        int drow[] = {1,-1,0,0};
+        int dcol[] = {0,0,-1,1};
+        while(!q.empty()){
+            int r = q.front().first;
+            int c =  q.front().second;
+            q.pop();
+
+            for(int i =0; i<4;i++){
+                int newr = drow[i] + r;
+                int newc = dcol[i] + c;
+
+                if(newr >=0 && newr<n && newc >=0 && newc<m &&board[newr][newc] == 'O' ){
+                    board[newr][newc] = 'P';
+                    q.push({newr,newc});
+                }
+            }
+            }
+        }
+    
+public:
+    void solve(vector<vector<char>>& board) {
+        int n = board.size();
+        int m = board[0].size();
+        queue<pair<int,int>> q;
+
+        for(int i =0; i<n; i++){
+            if(board[i][0] == 'O' ) {
+                board[i][0] = 'P';
+                q.push({i,0});
+            }
+            if(board[i][m-1] == 'O' ){
+                board[i][m-1] = 'P';
+                 q.push({i,m-1});      
+            } 
+        }
+        for(int i =0; i<m; i++){
+            if(board[0][i] == 'O' ) {
+                board[0][i] = 'P';
+                q.push({0,i});
+            }
+            if(board[n-1][i] == 'O' ) {
+                board[n-1][i] = 'P';
+                q.push({n-1,i});  
+            }
+        }
+
+        bfs(board, q);
+        for(int i =0; i<n;i++){
+            for(int j=0; j<m; j++){
+                if(board[i][j] == 'O') board[i][j] = 'X';
+                if(board[i][j] == 'P') board[i][j] = 'O';
+            }
+        }
+    }
+};v
